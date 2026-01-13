@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto+Condensed:wght@300;400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto Condensed', sans-serif;
+    background: transparent;
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Main Overlay Container */
+.overlay-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Player Panel Styling */
+.player-panel {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, 
+        rgba(20, 20, 20, 0.95) 0%, 
+        rgba(10, 10, 10, 0.9) 50%, 
+        rgba(5, 5, 5, 0.85) 100%);
+    border: 2px solid;
+    border-image: linear-gradient(45deg, #d4af37, #8b6914, #d4af37) 1;
+    border-radius: 8px;
+    padding: 15px 20px;
+    min-width: 320px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8), 
+                inset 0 0 10px rgba(212, 175, 55, 0.2);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.player-panel:hover {
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.4), 
+                inset 0 0 15px rgba(212, 175, 55, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Player 1 - Top Left */
+.player-1 {
+    top: 30px;
+    left: 30px;
+}
+
+/* Player 2 - Top Right */
+.player-2 {
+    top: 30px;
+    right: 30px;
+    flex-direction: row-reverse;
+}
+
+.player-2 .player-info {
+    text-align: right;
+    margin-right: 15px;
+    margin-left: 0;
+}
+
+/* Faction Icon */
+.faction-icon {
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #2a2a2a, #1a1a1a);
+    border: 2px solid #d4af37;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    transition: all 0.3s ease;
+}
+
+.faction-symbol {
+    font-size: 28px;
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+}
+
+/* Player Info */
+.player-info {
+    flex: 1;
+    margin-right: 20px;
+}
+
+.player-name {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #d4af37;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.player-faction {
+    font-size: 14px;
+    font-weight: 400;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Score Container */
+.score-container {
+    background: linear-gradient(135deg, 
+        rgba(212, 175, 55, 0.1) 0%, 
+        rgba(139, 105, 20, 0.15) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 6px;
+    padding: 10px 15px;
+    text-align: center;
+    min-width: 80px;
+}
+
+.score-label {
+    font-size: 10px;
+    font-weight: 300;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.score-value {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.7);
+    transition: all 0.5s ease;
+}
+
+/* Score Animation */
+.score-value.updating {
+    transform: scale(1.2);
+    color: #d4af37;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 1);
+}
+
+/* Faction-specific theming */
+.player-panel.imperium {
+    border-image: linear-gradient(45deg, #0066cc, #004499, #0066cc) 1;
+}
+
+.player-panel.imperium .faction-icon {
+    border-color: #0066cc;
+    box-shadow: 0 0 15px rgba(0, 102, 204, 0.3);
+}
+
+.player-panel.chaos {
+    border-image: linear-gradient(45deg, #cc0000, #990000, #cc0000) 1;
+}
+
+.player-panel.chaos .faction-icon {
+    border-color: #cc0000;
+    box-shadow: 0 0 15px rgba(204, 0, 0, 0.3);
+}
+
+.player-panel.xenos {
+    border-image: linear-gradient(45deg, #00cc66, #00994d, #00cc66) 1;
+}
+
+.player-panel.xenos .faction-icon {
+    border-color: #00cc66;
+    box-shadow: 0 0 15px rgba(0, 204, 102, 0.3);
+}
+
+.player-panel.aeldari {
+    border-image: linear-gradient(45deg, #cc00cc, #990099, #cc00cc) 1;
+}
+
+.player-panel.aeldari .faction-icon {
+    border-color: #cc00cc;
+    box-shadow: 0 0 15px rgba(204, 0, 204, 0.3);
+}
+
+.player-panel.orks {
+    border-image: linear-gradient(45deg, #66cc00, #4d9900, #66cc00) 1;
+}
+
+.player-panel.orks .faction-icon {
+    border-color: #66cc00;
+    box-shadow: 0 0 15px rgba(102, 204, 0, 0.3);
+}
+
+.player-panel.tyranids {
+    border-image: linear-gradient(45deg, #cc6600, #994d00, #cc6600) 1;
+}
+
+.player-panel.tyranids .faction-icon {
+    border-color: #cc6600;
+    box-shadow: 0 0 15px rgba(204, 102, 0, 0.3);
+}
+
+/* Control Panel (hidden during stream) */
+.control-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20, 20, 20, 0.95);
+    border: 2px solid #d4af37;
+    border-radius: 8px;
+    padding: 20px;
+    color: #fff;
+    max-width: 600px;
+    pointer-events: all;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.control-panel h3 {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.control-group {
+    display: inline-block;
+    margin: 10px 15px;
+    width: calc(50% - 30px);
+}
+
+.control-group label {
+    display: block;
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.control-group input,
+.control-group select {
+    width: 100%;
+    padding: 8px;
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.control-group input:focus,
+.control-group select:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .player-panel {
+        min-width: 280px;
+        padding: 12px 16px;
+    }
+    
+    .player-name {
+        font-size: 20px;
+    }
+    
+    .score-value {
+        font-size: 28px;
+    }
+    
+    .faction-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .faction-symbol {
+        font-size: 24px;
+    }
+}
+
+/* Hide controls when in "stream mode" - add ?stream to URL */
+body.stream-mode .control-panel {
+    display: none;
+}
+
+body.stream-mode {
+    background: transparent;
+}

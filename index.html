@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warhammer Stream Overlay</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="overlay-container">
+        <!-- Player 1 Panel -->
+        <div class="player-panel player-1">
+            <div class="faction-icon" id="player1-faction-icon">
+                <span class="faction-symbol">⚔️</span>
+            </div>
+            <div class="player-info">
+                <div class="player-name" id="player1-name">Commander</div>
+                <div class="player-faction" id="player1-faction">Imperium</div>
+            </div>
+            <div class="score-container">
+                <div class="score-label">SCORE</div>
+                <div class="score-value" id="player1-score">0</div>
+            </div>
+        </div>
+
+        <!-- Player 2 Panel -->
+        <div class="player-panel player-2">
+            <div class="faction-icon" id="player2-faction-icon">
+                <span class="faction-symbol">👹</span>
+            </div>
+            <div class="player-info">
+                <div class="player-name" id="player2-name">Warlord</div>
+                <div class="player-faction" id="player2-faction">Chaos</div>
+            </div>
+            <div class="score-container">
+                <div class="score-label">SCORE</div>
+                <div class="score-value" id="player2-score">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Control Panel (hidden during stream) -->
+    <div class="control-panel">
+        <h3>Overlay Controls</h3>
+        <div class="control-group">
+            <label>Player 1 Name:</label>
+            <input type="text" id="control-p1-name" value="Commander">
+        </div>
+        <div class="control-group">
+            <label>Player 1 Faction:</label>
+            <select id="control-p1-faction">
+                <option value="imperium">Imperium</option>
+                <option value="chaos">Chaos</option>
+                <option value="xenos">Xenos</option>
+                <option value="aeldari">Aeldari</option>
+                <option value="orks">Orks</option>
+                <option value="tyranids">Tyranids</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label>Player 1 Score:</label>
+            <input type="number" id="control-p1-score" value="0" min="0">
+        </div>
+        
+        <div class="control-group">
+            <label>Player 2 Name:</label>
+            <input type="text" id="control-p2-name" value="Warlord">
+        </div>
+        <div class="control-group">
+            <label>Player 2 Faction:</label>
+            <select id="control-p2-faction">
+                <option value="imperium">Imperium</option>
+                <option value="chaos" selected>Chaos</option>
+                <option value="xenos">Xenos</option>
+                <option value="aeldari">Aeldari</option>
+                <option value="orks">Orks</option>
+                <option value="tyranids">Tyranids</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label>Player 2 Score:</label>
+            <input type="number" id="control-p2-score" value="0" min="0">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
