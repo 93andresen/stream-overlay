@@ -17,7 +17,7 @@ A sleek, Warhammer-themed stream overlay for displaying player names, factions, 
 
 ## Quick Start
 
-1. Open `index.html` in your web browser
+1. Open [index.html](index.html) in your web browser
 2. Configure player names, factions, and scores using the control panel
 3. For streaming, add `?stream` to the URL (e.g., `index.html?stream`)
 4. Add the browser source to your streaming software
@@ -30,7 +30,7 @@ A sleek, Warhammer-themed stream overlay for displaying player names, factions, 
 2. Click the "+" button in the Sources panel
 3. Select "Browser Source"
 4. Configure the source:
-   - **URL**: Path to `index.html` (or hosted version)
+   - **URL**: Path to [index.html](index.html) (or hosted version)
    - **Width**: 1920
    - **Height**: 1080
    - **FPS**: 30
@@ -44,7 +44,7 @@ A sleek, Warhammer-themed stream overlay for displaying player names, factions, 
 2. Click "+" in the Sources panel
 3. Select "Browser Source"
 4. Configure:
-   - **URL**: Path to `index.html`
+   - **URL**: Path to [index.html](index.html)
    - **Width**: 1920
    - **Height**: 1080
 5. Add `?stream` parameter for clean overlay
@@ -155,7 +155,7 @@ window.addEventListener('overlayUpdate', (event) => {
 
 ### Changing Colors
 
-Edit faction colors in `styles.css`:
+Edit faction colors in [styles.css](styles.css):
 
 ```css
 .player-panel.imperium {
@@ -165,13 +165,13 @@ Edit faction colors in `styles.css`:
 
 ### Adding Factions
 
-1. Add faction to `factionData` in `script.js`:
+1. Add faction to `factionData` in [script.js](script.js):
 
 ```javascript
 custom: { symbol: '🎯', name: 'Custom Faction' }
 ```
 
-2. Add CSS styling in `styles.css`:
+2. Add CSS styling in [styles.css](styles.css):
 
 ```css
 .player-panel.custom {
@@ -183,7 +183,7 @@ custom: { symbol: '🎯', name: 'Custom Faction' }
 
 ### Modifying Layout
 
-Adjust player panel positions in `styles.css`:
+Adjust player panel positions in [styles.css](styles.css):
 
 ```css
 .player-1 {
